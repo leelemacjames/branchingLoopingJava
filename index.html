@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Computer Science: Branching & Looping - Annotated Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e0e0e0;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: -3px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .question-section {
+            display: none;
+        }
+        
+        .question-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .question-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .question-title {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .marks-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .problem-statement {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            margin: 20px 0;
+        }
+        
+        .example-data {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .code-section {
+            margin: 30px 0;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .code-container {
+            background: #282c34;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+        
+        .code-header {
+            background: #21252b;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #181a1f;
+        }
+        
+        .editor-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+        
+        .code-title {
+            color: #abb2bf;
+            margin-left: 10px;
+            font-family: 'Consolas', monospace;
+        }
+        
+        .code-display {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 25px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-line {
+            display: block;
+            padding: 2px 0;
+            position: relative;
+        }
+        
+        .code-line:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .line-number {
+            display: inline-block;
+            width: 40px;
+            color: #4b5263;
+            user-select: none;
+            text-align: right;
+            padding-right: 15px;
+        }
+        
+        .annotation {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .annotation-marker {
+            background: #ffc107;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: bold;
+            cursor: help;
+            margin-left: 10px;
+        }
+        
+        .annotation-popup {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background: #21252b;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            min-width: 300px;
+            max-width: 500px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .annotation:hover .annotation-popup {
+            display: block;
+        }
+        
+        .annotation-popup::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 20px;
+            border: 8px solid transparent;
+            border-top-color: #ffc107;
+        }
+        
+        .keyword { color: #c678dd; }
+        .type { color: #e5c07b; }
+        .function { color: #61afef; }
+        .string { color: #98c379; }
+        .number { color: #d19a66; }
+        .comment { color: #5c6370; font-style: italic; }
+        .operator { color: #56b6c2; }
+        .variable { color: #e06c75; }
+        
+        .explanation-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #1565C0;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .step-by-step {
+            margin: 20px 0;
+        }
+        
+        .step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .step-content {
+            display: inline-block;
+            vertical-align: middle;
+            width: calc(100% - 60px);
+        }
+        
+        .marks-breakdown {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .marks-breakdown-title {
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .mark-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mark-value {
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .complexity-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .complexity-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .output-example {
+            background: #2d2d2d;
+            color: #0f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            border: 2px solid #0f0;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .toggle-section {
+            display: none;
+        }
+        
+        .toggle-section.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 2000px;
+            }
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+            line-height: 1.8;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .nav-tabs {
+                overflow-x: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💻 IB Computer Science</h1>
+            <div class="subtitle">Branching & Looping - Java</div>
+            <div class="subtitle" style="margin-top: 10px; font-size: 1em; opacity: 0.8;">Annotated Solutions with Detailed Explanations| Lee McCullochJames©</div>
+        </header>
+        
+        <nav class="nav-tabs">
+            <button class="tab active" onclick="showQuestion(1)">Question 1</button>
+            <button class="tab" onclick="showQuestion(2)">Question 2</button>
+            <button class="tab" onclick="showQuestion(3)">Question 3</button>
+            <button class="tab" onclick="showQuestion(4)">Question 4</button>
+        </nav>
+        
+        <div class="content">
+            <!-- Question 1 -->
+            <div class="question-section active" id="q1">
+                <div class="question-header">
+                    <div class="question-title">Question 1: Find 3 Smallest Elements</div>
+                    <div class="marks-badge">⭐ 5 Marks</div>
+                </div>
+                
+                <div class="problem-statement">
+                    <h3 style="margin-bottom: 15px;">📋 Problem:</h3>
+                    <p>Write a Java method to find and output the <strong>3 smallest elements</strong> in the given array.</p>
+                </div>
+                
+                <div class="example-data">
+                    <div class="example-title">📊 Test Data:</div>
+                    <code style="font-size: 1.1em;">[1, 4, 17, 7, 25, 3, 100]</code>
+                    <div style="margin-top: 15px;">
+                        <strong>Expected Output:</strong>
+                        <div class="output-example">
+The smallest numbers are  1 3 4</div>
+                    </div>
+                </div>
+                
+                <div class="marks-breakdown">
+                    <div class="marks-breakdown-title">📊 Marks Allocation:</div>
+                    <div class="mark-item">
+                        <div class="mark-value">2 marks</div>
+                        <div>Creating array and initializing array</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Traversing array to check values</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Storing / identifying smallest values</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Correct output</div>
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                    <h3 class="section-title">💡 Annotated Solution:</h3>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="editor-dot dot-red"></div>
+                            <div class="editor-dot dot-yellow"></div>
+                            <div class="editor-dot dot-green"></div>
+                            <div class="code-title">Methods.java</div>
+                        </div>
+                        <div class="code-display">
+<span class="code-line"><span class="line-number">1</span><span class="keyword">public static void</span> <span class="function">question1</span>() {</span>
+<span class="code-line"><span class="line-number">2</span>    <span class="comment">// Find and output the 3 smallest elements</span></span>
+<span class="code-line"><span class="line-number">3</span>    <span class="type">int</span>[] <span class="variable">nums</span> = {<span class="number">1</span>,<span class="number">4</span>,<span class="number">17</span>,<span class="number">25</span>,<span class="number">3</span>,<span class="number">100</span>}; <span class="annotation"><span class="annotation-marker">A1</span><span class="annotation-popup"><strong>Array Declaration & Initialization</strong><br>Creates an integer array with test data. (2 marks)</span></span></span>
+<span class="code-line"><span class="line-number">4</span>    <span class="type">int</span> <span class="variable">temp</span>; <span class="annotation"><span class="annotation-marker">A2</span><span class="annotation-popup"><strong>Temporary Variable</strong><br>Used for swapping elements during sorting</span></span></span>
+<span class="code-line"><span class="line-number">5</span>    </span>
+<span class="code-line"><span class="line-number">6</span>    <span class="comment">// Selection Sort - Outer Loop</span></span>
+<span class="code-line"><span class="line-number">7</span>    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">x</span>=<span class="number">0</span>; x&lt;<span class="variable">nums</span>.length; x++) { <span class="annotation"><span class="annotation-marker">A3</span><span class="annotation-popup"><strong>Outer Loop</strong><br>Iterates through each position in the array. Runs 6 times (0 to 5).</span></span></span>
+<span class="code-line"><span class="line-number">8</span>        <span class="type">int</span> <span class="variable">smallest</span> = x; <span class="annotation"><span class="annotation-marker">A4</span><span class="annotation-popup"><strong>Assume Current is Smallest</strong><br>Initially assumes element at position x is the smallest in remaining unsorted portion</span></span></span>
+<span class="code-line"><span class="line-number">9</span>        </span>
+<span class="code-line"><span class="line-number">10</span>        <span class="comment">// Inner Loop - Find smallest in unsorted portion</span></span>
+<span class="code-line"><span class="line-number">11</span>        <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">y</span>=x+<span class="number">1</span>; y&lt;<span class="variable">nums</span>.length; y++) { <span class="annotation"><span class="annotation-marker">A5</span><span class="annotation-popup"><strong>Inner Loop</strong><br>Searches remaining unsorted elements (from x+1 to end) for the smallest value. (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">12</span>            <span class="keyword">if</span>(<span class="variable">nums</span>[y] &lt; <span class="variable">nums</span>[smallest]) { <span class="annotation"><span class="annotation-marker">A6</span><span class="annotation-popup"><strong>Comparison</strong><br>If current element is smaller than the smallest found so far, update smallest index</span></span></span>
+<span class="code-line"><span class="line-number">13</span>                <span class="variable">temp</span> = <span class="variable">nums</span>[y]; <span class="annotation"><span class="annotation-marker">A7</span><span class="annotation-popup"><strong>Swap Step 1</strong><br>Store the smaller value in temp</span></span></span>
+<span class="code-line"><span class="line-number">14</span>                <span class="variable">nums</span>[y] = <span class="variable">nums</span>[smallest]; <span class="annotation"><span class="annotation-marker">A8</span><span class="annotation-popup"><strong>Swap Step 2</strong><br>Move the larger value to position y</span></span></span>
+<span class="code-line"><span class="line-number">15</span>                <span class="variable">nums</span>[smallest] = <span class="variable">temp</span>; <span class="annotation"><span class="annotation-marker">A9</span><span class="annotation-popup"><strong>Swap Step 3</strong><br>Place the smaller value at the smallest position. (1 mark for identifying smallest)</span></span></span>
+<span class="code-line"><span class="line-number">16</span>            }</span>
+<span class="code-line"><span class="line-number">17</span>        }</span>
+<span class="code-line"><span class="line-number">18</span>    }</span>
+<span class="code-line"><span class="line-number">19</span>    </span>
+<span class="code-line"><span class="line-number">20</span>    <span class="function">System</span>.out.<span class="function">println</span>(<span class="string">"******"</span>); <span class="annotation"><span class="annotation-marker">A10</span><span class="annotation-popup"><strong>Visual Separator</strong><br>Makes output more readable</span></span></span>
+<span class="code-line"><span class="line-number">21</span>    <span class="function">System</span>.out.<span class="function">print</span>(<span class="string">"The smallest numbers are "</span>); <span class="annotation"><span class="annotation-marker">A11</span><span class="annotation-popup"><strong>Output Message</strong><br>Descriptive message before numbers (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">22</span>    </span>
+<span class="code-line"><span class="line-number">23</span>    <span class="comment">// Output first 3 elements (now sorted)</span></span>
+<span class="code-line"><span class="line-number">24</span>    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">x</span>=<span class="number">0</span>; x&lt;<span class="number">3</span>; x++) { <span class="annotation"><span class="annotation-marker">A12</span><span class="annotation-popup"><strong>Output Loop</strong><br>Only outputs first 3 elements (which are now the smallest after sorting)</span></span></span>
+<span class="code-line"><span class="line-number">25</span>        <span class="function">System</span>.out.<span class="function">print</span>(<span class="string">" "</span>+<span class="variable">nums</span>[x]);</span>
+<span class="code-line"><span class="line-number">26</span>    }</span>
+<span class="code-line"><span class="line-number">27</span>}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn-primary" onclick="toggleSection('q1-explanation')">📖 Show Detailed Explanation</button>
+                    <button class="btn-success" onclick="toggleSection('q1-trace')">🔍 Show Trace Table</button>
+                    <button class="btn-info" onclick="toggleSection('q1-complexity')">⚡ Algorithm Analysis</button>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q1-explanation">
+                    <div class="explanation-title">📚 Detailed Explanation:</div>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Algorithm Used: Selection Sort</h4>
+                    <p>This solution uses <strong>Selection Sort</strong> to arrange the entire array in ascending order, then outputs the first 3 elements.</p>
+                    
+                    <div class="step-by-step">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Initialize the array</strong><br>
+                                Create array: [1, 4, 17, 25, 3, 100]
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>Outer loop iteration (x = 0)</strong><br>
+                                Find smallest in positions [0-5] → smallest = 1 (at index 0)<br>
+                                No swap needed. Array: [1, 4, 17, 25, 3, 100]
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Outer loop iteration (x = 1)</strong><br>
+                                Find smallest in positions [1-5] → smallest = 3 (at index 4)<br>
+                                Swap positions 1 and 4. Array: [1, 3, 17, 25, 4, 100]
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Outer loop iteration (x = 2)</strong><br>
+                                Find smallest in positions [2-5] → smallest = 4 (at index 4)<br>
+                                Swap positions 2 and 4. Array: [1, 3, 4, 25, 17, 100]
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <strong>Continue sorting...</strong><br>
+                                The algorithm continues, but we only need the first 3 elements.<br>
+                                Final sorted array: [1, 3, 4, 17, 25, 100]
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">6</span>
+                            <div class="step-content">
+                                <strong>Output first 3 elements</strong><br>
+                                Print: "The smallest numbers are  1 3 4"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q1-trace">
+                    <div class="explanation-title">🔍 Trace Table:</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Iteration (x)</th>
+                                <th>Smallest Index</th>
+                                <th>Array State</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Initial</td>
+                                <td>-</td>
+                                <td>[1, 4, 17, 25, 3, 100]</td>
+                                <td>Starting array</td>
+                            </tr>
+                            <tr>
+                                <td>x = 0</td>
+                                <td>0</td>
+                                <td>[1, 4, 17, 25, 3, 100]</td>
+                                <td>1 already in position</td>
+                            </tr>
+                            <tr>
+                                <td>x = 1</td>
+                                <td>4</td>
+                                <td>[1, 3, 17, 25, 4, 100]</td>
+                                <td>Swap 4 and 3</td>
+                            </tr>
+                            <tr>
+                                <td>x = 2</td>
+                                <td>4</td>
+                                <td>[1, 3, 4, 25, 17, 100]</td>
+                                <td>Swap 17 and 4</td>
+                            </tr>
+                            <tr>
+                                <td>x = 3</td>
+                                <td>4</td>
+                                <td>[1, 3, 4, 17, 25, 100]</td>
+                                <td>Swap 25 and 17</td>
+                            </tr>
+                            <tr>
+                                <td>x = 4</td>
+                                <td>4</td>
+                                <td>[1, 3, 4, 17, 25, 100]</td>
+                                <td>25 already in position</td>
+                            </tr>
+                            <tr style="background: #d4edda; font-weight: bold;">
+                                <td>Output</td>
+                                <td>-</td>
+                                <td>First 3: [1, 3, 4]</td>
+                                <td>Print first 3 elements</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="complexity-box toggle-section" id="q1-complexity">
+                    <div class="complexity-title">⚡ Algorithm Analysis:</div>
+                    <p><strong>Time Complexity:</strong> O(n²) - Two nested loops</p>
+                    <p><strong>Space Complexity:</strong> O(1) - Only one temporary variable</p>
+                    <p><strong>Optimization Note:</strong> This sorts the entire array, but we only need 3 smallest. Could be optimized to O(n) by tracking just 3 values without full sort.</p>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question-section" id="q2">
+                <div class="question-header">
+                    <div class="question-title">Question 2: Numbers Greater Than Average</div>
+                    <div class="marks-badge">⭐ 5 Marks</div>
+                </div>
+                
+                <div class="problem-statement">
+                    <h3 style="margin-bottom: 15px;">📋 Problem:</h3>
+                    <p>Write a Java method to find the numbers <strong>greater than the average</strong> of the numbers in a given array and output them.</p>
+                </div>
+                
+                <div class="example-data">
+                    <div class="example-title">📊 Test Data:</div>
+                    <code style="font-size: 1.1em;">[1, 8, 17, 29, 4, 3, 100]</code>
+                    <div style="margin-top: 15px;">
+                        <strong>Average:</strong> (1+8+17+29+4+3+100)/7 = 162/7 ≈ 23
+                        <div class="output-example" style="margin-top: 10px;">
+The number 29 is greater than the array average 23
+The number 100 is greater than the array average 23</div>
+                    </div>
+                </div>
+                
+                <div class="marks-breakdown">
+                    <div class="marks-breakdown-title">📊 Marks Allocation:</div>
+                    <div class="mark-item">
+                        <div class="mark-value">2 marks</div>
+                        <div>Creating and initializing array</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Calculating the average of the array</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Traversing array to check values</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Correct output</div>
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                    <h3 class="section-title">💡 Annotated Solution:</h3>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="editor-dot dot-red"></div>
+                            <div class="editor-dot dot-yellow"></div>
+                            <div class="editor-dot dot-green"></div>
+                            <div class="code-title">Methods.java</div>
+                        </div>
+                        <div class="code-display">
+<span class="code-line"><span class="line-number">1</span><span class="keyword">public static void</span> <span class="function">question2</span>() {</span>
+<span class="code-line"><span class="line-number">2</span>    <span class="type">int</span> <span class="variable">average</span> = <span class="number">0</span>; <span class="annotation"><span class="annotation-marker">B1</span><span class="annotation-popup"><strong>Initialize Average</strong><br>Will store the calculated average value</span></span></span>
+<span class="code-line"><span class="line-number">3</span>    <span class="type">int</span> <span class="variable">total</span> = <span class="number">0</span>; <span class="annotation"><span class="annotation-marker">B2</span><span class="annotation-popup"><strong>Initialize Total</strong><br>Accumulator for summing all array elements</span></span></span>
+<span class="code-line"><span class="line-number">4</span>    <span class="type">int</span>[] <span class="variable">nums</span> = {<span class="number">1</span>,<span class="number">8</span>,<span class="number">17</span>,<span class="number">29</span>,<span class="number">4</span>,<span class="number">3</span>,<span class="number">100</span>}; <span class="annotation"><span class="annotation-marker">B3</span><span class="annotation-popup"><strong>Array Creation</strong><br>Initialize array with test data (2 marks)</span></span></span>
+<span class="code-line"><span class="line-number">5</span>    </span>
+<span class="code-line"><span class="line-number">6</span>    <span class="comment">// Step 1: Calculate sum of all elements</span></span>
+<span class="code-line"><span class="line-number">7</span>    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">x</span>=<span class="number">0</span>; x&lt;<span class="variable">nums</span>.length; x++) { <span class="annotation"><span class="annotation-marker">B4</span><span class="annotation-popup"><strong>Summation Loop</strong><br>Traverse array to sum all elements. Runs 7 times (0 to 6)</span></span></span>
+<span class="code-line"><span class="line-number">8</span>        <span class="variable">total</span> = <span class="variable">total</span> + <span class="variable">nums</span>[x]; <span class="annotation"><span class="annotation-marker">B5</span><span class="annotation-popup"><strong>Accumulate Sum</strong><br>Add each element to running total. Final total = 162</span></span></span>
+<span class="code-line"><span class="line-number">9</span>    }</span>
+<span class="code-line"><span class="line-number">10</span>    </span>
+<span class="code-line"><span class="line-number">11</span>    <span class="comment">// Step 2: Calculate average</span></span>
+<span class="code-line"><span class="line-number">12</span>    <span class="variable">average</span> = <span class="variable">total</span> / <span class="variable">nums</span>.length; <span class="annotation"><span class="annotation-marker">B6</span><span class="annotation-popup"><strong>Calculate Average</strong><br>Integer division: 162 / 7 = 23 (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">13</span>    </span>
+<span class="code-line"><span class="line-number">14</span>    <span class="comment">// Step 3: Find and output values greater than average</span></span>
+<span class="code-line"><span class="line-number">15</span>    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">y</span>=<span class="number">0</span>; y&lt;<span class="variable">nums</span>.length; y++) { <span class="annotation"><span class="annotation-marker">B7</span><span class="annotation-popup"><strong>Comparison Loop</strong><br>Check each element against average (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">16</span>        <span class="keyword">if</span>(<span class="variable">nums</span>[y] &gt; <span class="variable">average</span>) { <span class="annotation"><span class="annotation-marker">B8</span><span class="annotation-popup"><strong>Condition Check</strong><br>Only process elements greater than average (23)</span></span></span>
+<span class="code-line"><span class="line-number">17</span>            <span class="function">System</span>.out.<span class="function">println</span>(<span class="string">"The number "</span> + <span class="variable">nums</span>[y] +</span>
+<span class="code-line"><span class="line-number">18</span>                <span class="string">" is greater than the array average "</span> + <span class="variable">average</span>); <span class="annotation"><span class="annotation-marker">B9</span><span class="annotation-popup"><strong>Formatted Output</strong><br>Display result with descriptive message (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">19</span>        }</span>
+<span class="code-line"><span class="line-number">20</span>    }</span>
+<span class="code-line"><span class="line-number">21</span>}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn-primary" onclick="toggleSection('q2-explanation')">📖 Show Detailed Explanation</button>
+                    <button class="btn-success" onclick="toggleSection('q2-trace')">🔍 Show Execution Trace</button>
+                    <button class="btn-info" onclick="toggleSection('q2-complexity')">⚡ Algorithm Analysis</button>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q2-explanation">
+                    <div class="explanation-title">📚 Detailed Explanation:</div>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Algorithm Steps:</h4>
+                    
+                    <div class="step-by-step">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Calculate Sum</strong><br>
+                                Loop through array: 1 + 8 + 17 + 29 + 4 + 3 + 100 = 162
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>Calculate Average</strong><br>
+                                average = 162 / 7 = 23 (integer division)
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Compare Each Element</strong><br>
+                                • 1 &gt; 23? No<br>
+                                • 8 &gt; 23? No<br>
+                                • 17 &gt; 23? No<br>
+                                • 29 &gt; 23? <strong>Yes → Output</strong><br>
+                                • 4 &gt; 23? No<br>
+                                • 3 &gt; 23? No<br>
+                                • 100 &gt; 23? <strong>Yes → Output</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Important Note:</h4>
+                    <p><strong>Integer Division:</strong> Java performs integer division when both operands are integers. 162/7 = 23.14... but result is 23 (decimal part truncated).</p>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q2-trace">
+                    <div class="explanation-title">🔍 Execution Trace:</div>
+                    
+                    <h4 style="margin: 15px 0;">Loop 1 - Calculate Total:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>x</th>
+                                <th>nums[x]</th>
+                                <th>total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>1</td><td>1</td></tr>
+                            <tr><td>1</td><td>8</td><td>9</td></tr>
+                            <tr><td>2</td><td>17</td><td>26</td></tr>
+                            <tr><td>3</td><td>29</td><td>55</td></tr>
+                            <tr><td>4</td><td>4</td><td>59</td></tr>
+                            <tr><td>5</td><td>3</td><td>62</td></tr>
+                            <tr><td>6</td><td>100</td><td>162</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4 style="margin: 15px 0;">Average Calculation:</h4>
+                    <p style="font-family: monospace; background: white; padding: 15px; border-radius: 8px;">
+                        average = 162 / 7 = 23
+                    </p>
+                    
+                    <h4 style="margin: 15px 0;">Loop 2 - Compare with Average:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>y</th>
+                                <th>nums[y]</th>
+                                <th>nums[y] > 23?</th>
+                                <th>Output?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>1</td><td>False</td><td>No</td></tr>
+                            <tr><td>1</td><td>8</td><td>False</td><td>No</td></tr>
+                            <tr><td>2</td><td>17</td><td>False</td><td>No</td></tr>
+                            <tr style="background: #d4edda;"><td>3</td><td>29</td><td>True</td><td><strong>Yes</strong></td></tr>
+                            <tr><td>4</td><td>4</td><td>False</td><td>No</td></tr>
+                            <tr><td>5</td><td>3</td><td>False</td><td>No</td></tr>
+                            <tr style="background: #d4edda;"><td>6</td><td>100</td><td>True</td><td><strong>Yes</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="complexity-box toggle-section" id="q2-complexity">
+                    <div class="complexity-title">⚡ Algorithm Analysis:</div>
+                    <p><strong>Time Complexity:</strong> O(n) - Two separate loops (not nested)</p>
+                    <p><strong>Space Complexity:</strong> O(1) - Only a few variables</p>
+                    <p><strong>Note:</strong> This is an efficient solution as it only requires two passes through the array.</p>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question-section" id="q3">
+                <div class="question-header">
+                    <div class="question-title">Question 3: Decimal to Binary Conversion</div>
+                    <div class="marks-badge">⭐ 8 Marks (5 + 3 bonus)</div>
+                </div>
+                
+                <div class="problem-statement">
+                    <h3 style="margin-bottom: 15px;">📋 Problem:</h3>
+                    <p>Write a Java method that accepts a <strong>decimal number</strong> and converts it into a <strong>binary number</strong>.</p>
+                    <p style="margin-top: 10px;"><strong>Bonus:</strong> Count the number of bits equal to zero in the binary number.</p>
+                </div>
+                
+                <div class="example-data">
+                    <div class="example-title">📊 Example:</div>
+                    <strong>Input:</strong> 13<br>
+                    <strong>Binary:</strong> 1101<br>
+                    <strong>Zero count:</strong> 1
+                    <div class="output-example" style="margin-top: 10px;">
+Enter a decimal value to be converted to binary
+13
+The binary value is 1101
+There are 1 0's in the binary number</div>
+                </div>
+                
+                <div class="marks-breakdown">
+                    <div class="marks-breakdown-title">📊 Marks Allocation:</div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Calculating the quotient and remainder</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">3 marks</div>
+                        <div>Method used to save the binary number</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Correct output</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">3 marks</div>
+                        <div>Bonus: Count zeros in binary</div>
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                    <h3 class="section-title">💡 Annotated Solution:</h3>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="editor-dot dot-red"></div>
+                            <div class="editor-dot dot-yellow"></div>
+                            <div class="editor-dot dot-green"></div>
+                            <div class="code-title">Methods.java</div>
+                        </div>
+                        <div class="code-display">
+<span class="code-line"><span class="line-number">1</span><span class="keyword">public static void</span> <span class="function">question3</span>() {</span>
+<span class="code-line"><span class="line-number">2</span>    <span class="type">Scanner</span> <span class="variable">in</span> = <span class="keyword">new</span> <span class="type">Scanner</span>(<span class="type">System</span>.in); <span class="annotation"><span class="annotation-marker">C1</span><span class="annotation-popup"><strong>Input Scanner</strong><br>Create Scanner object for user input</span></span></span>
+<span class="code-line"><span class="line-number">3</span>    <span class="type">StringBuilder</span> <span class="variable">sb</span> = <span class="keyword">new</span> <span class="type">StringBuilder</span>(); <span class="annotation"><span class="annotation-marker">C2</span><span class="annotation-popup"><strong>StringBuilder for Binary</strong><br>Efficient string builder to accumulate binary digits (3 marks)</span></span></span>
+<span class="code-line"><span class="line-number">4</span>    <span class="type">int</span> <span class="variable">count</span> = <span class="number">0</span>; <span class="annotation"><span class="annotation-marker">C3</span><span class="annotation-popup"><strong>Bit Counter</strong><br>Tracks position when counting zeros</span></span></span>
+<span class="code-line"><span class="line-number">5</span>    <span class="type">int</span> <span class="variable">zero</span> = <span class="number">0</span>; <span class="annotation"><span class="annotation-marker">C4</span><span class="annotation-popup"><strong>Zero Counter</strong><br>Counts number of 0 bits (bonus)</span></span></span>
+<span class="code-line"><span class="line-number">6</span>    </span>
+<span class="code-line"><span class="line-number">7</span>    <span class="function">System</span>.out.<span class="function">println</span>(<span class="string">"Enter a decimal value to be converted to binary"</span>);</span>
+<span class="code-line"><span class="line-number">8</span>    <span class="type">int</span> <span class="variable">quotient</span> = in.<span class="function">nextInt</span>(); <span class="annotation"><span class="annotation-marker">C5</span><span class="annotation-popup"><strong>Read Input</strong><br>Get decimal number from user</span></span></span>
+<span class="code-line"><span class="line-number">9</span>    </span>
+<span class="code-line"><span class="line-number">10</span>    <span class="comment">// Division method for binary conversion</span></span>
+<span class="code-line"><span class="line-number">11</span>    <span class="keyword">while</span>(<span class="variable">quotient</span> &gt; <span class="number">0</span>) { <span class="annotation"><span class="annotation-marker">C6</span><span class="annotation-popup"><strong>Conversion Loop</strong><br>Continue until quotient becomes 0</span></span></span>
+<span class="code-line"><span class="line-number">12</span>        <span class="type">int</span> <span class="variable">remain</span> = <span class="variable">quotient</span> % <span class="number">2</span>; <span class="annotation"><span class="annotation-marker">C7</span><span class="annotation-popup"><strong>Get Remainder</strong><br>Remainder when dividing by 2 gives next binary digit (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">13</span>        <span class="variable">quotient</span> = <span class="variable">quotient</span> / <span class="number">2</span>; <span class="annotation"><span class="annotation-marker">C8</span><span class="annotation-popup"><strong>Integer Division</strong><br>Divide by 2 for next iteration (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">14</span>        sb.<span class="function">append</span>(<span class="variable">remain</span>); <span class="annotation"><span class="annotation-marker">C9</span><span class="annotation-popup"><strong>Accumulate Bits</strong><br>Add remainder to StringBuilder (builds in reverse)</span></span></span>
+<span class="code-line"><span class="line-number">15</span>    }</span>
+<span class="code-line"><span class="line-number">16</span>    </span>
+<span class="code-line"><span class="line-number">17</span>    in.<span class="function">close</span>(); <span class="annotation"><span class="annotation-marker">C10</span><span class="annotation-popup"><strong>Close Scanner</strong><br>Good practice to close resources</span></span></span>
+<span class="code-line"><span class="line-number">18</span>    <span class="function">System</span>.out.<span class="function">println</span>(<span class="string">"The binary value is "</span> + sb.<span class="function">reverse</span>()); <span class="annotation"><span class="annotation-marker">C11</span><span class="annotation-popup"><strong>Reverse & Output</strong><br>Reverse the string (built backwards) and display (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">19</span>    </span>
+<span class="code-line"><span class="line-number">20</span>    <span class="comment">// Bonus: Count zeros in binary</span></span>
+<span class="code-line"><span class="line-number">21</span>    <span class="keyword">while</span>(<span class="variable">count</span> != sb.<span class="function">length</span>()) { <span class="annotation"><span class="annotation-marker">C12</span><span class="annotation-popup"><strong>Counting Loop</strong><br>Iterate through each character in binary string</span></span></span>
+<span class="code-line"><span class="line-number">22</span>        <span class="keyword">if</span>(sb.<span class="function">charAt</span>(<span class="variable">count</span>) == <span class="string">'0'</span>) { <span class="annotation"><span class="annotation-marker">C13</span><span class="annotation-popup"><strong>Check for Zero</strong><br>Compare character at position with '0'</span></span></span>
+<span class="code-line"><span class="line-number">23</span>            <span class="variable">zero</span>++; <span class="annotation"><span class="annotation-marker">C14</span><span class="annotation-popup"><strong>Increment Zero Count</strong><br>Found a zero bit</span></span></span>
+<span class="code-line"><span class="line-number">24</span>            <span class="variable">count</span>++; <span class="annotation"><span class="annotation-marker">C15</span><span class="annotation-popup"><strong>Move to Next Position</strong><br>Increment counter</span></span></span>
+<span class="code-line"><span class="line-number">25</span>        }</span>
+<span class="code-line"><span class="line-number">26</span>        <span class="keyword">else</span> { <span class="variable">count</span>++; } <span class="annotation"><span class="annotation-marker">C16</span><span class="annotation-popup"><strong>Skip Ones</strong><br>If not zero, just move to next position</span></span></span>
+<span class="code-line"><span class="line-number">27</span>    }</span>
+<span class="code-line"><span class="line-number">28</span>    </span>
+<span class="code-line"><span class="line-number">29</span>    <span class="function">System</span>.out.<span class="function">println</span>(<span class="string">"There are "</span> + <span class="variable">zero</span> + <span class="string">" 0's in the binary number"</span>);</span>
+<span class="code-line"><span class="line-number">30</span>}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn-primary" onclick="toggleSection('q3-explanation')">📖 Show Detailed Explanation</button>
+                    <button class="btn-success" onclick="toggleSection('q3-example')">🔍 Example Conversion: 13 → Binary</button>
+                    <button class="btn-info" onclick="toggleSection('q3-why')">💡 Why StringBuilder?</button>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q3-explanation">
+                    <div class="explanation-title">📚 Binary Conversion Algorithm:</div>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Division-by-2 Method:</h4>
+                    <div class="step-by-step">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Divide by 2</strong><br>
+                                Divide the decimal number by 2
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>Record Remainder</strong><br>
+                                The remainder (0 or 1) is a binary digit
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Update Quotient</strong><br>
+                                Use the quotient for the next iteration
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Repeat</strong><br>
+                                Continue until quotient becomes 0
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <strong>Reverse</strong><br>
+                                The remainders read in reverse give the binary number
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q3-example">
+                    <div class="explanation-title">🔍 Example: Converting 13 to Binary</div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Quotient</th>
+                                <th>Division</th>
+                                <th>Remainder</th>
+                                <th>StringBuilder</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>13</td>
+                                <td>13 ÷ 2 = 6</td>
+                                <td>1</td>
+                                <td>"1"</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>6</td>
+                                <td>6 ÷ 2 = 3</td>
+                                <td>0</td>
+                                <td>"10"</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>3</td>
+                                <td>3 ÷ 2 = 1</td>
+                                <td>1</td>
+                                <td>"101"</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>1</td>
+                                <td>1 ÷ 2 = 0</td>
+                                <td>1</td>
+                                <td>"1011"</td>
+                            </tr>
+                            <tr style="background: #d4edda;">
+                                <td>5</td>
+                                <td>0</td>
+                                <td>Loop ends</td>
+                                <td>-</td>
+                                <td>Reverse: "1101"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Counting Zeros:</h4>
+                    <p>Binary: <code style="font-size: 1.2em; background: white; padding: 5px;">1101</code></p>
+                    <p>Positions: 1(no), 1(no), 0(<strong>yes</strong>), 1(no)</p>
+                    <p><strong>Result: 1 zero</strong></p>
+                </div>
+                
+                <div class="complexity-box toggle-section" id="q3-why">
+                    <div class="complexity-title">💡 Why StringBuilder?</div>
+                    <p><strong>Reason 1: Efficiency</strong> - Strings in Java are immutable. Each concatenation creates a new string object.</p>
+                    <p><strong>Reason 2: Mutability</strong> - StringBuilder is mutable, allowing efficient appending without creating new objects.</p>
+                    <p><strong>Reason 3: Built-in reverse()</strong> - Easy reversal of the accumulated binary digits.</p>
+                    <p style="margin-top: 15px;"><strong>Alternative:</strong> Could use a Stack or array, but StringBuilder is most elegant.</p>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question-section" id="q4">
+                <div class="question-header">
+                    <div class="question-title">Question 4: Merge Two Arrays</div>
+                    <div class="marks-badge">⭐ 4 Marks</div>
+                </div>
+                
+                <div class="problem-statement">
+                    <h3 style="margin-bottom: 15px;">📋 Problem:</h3>
+                    <p>Write a Java method that <strong>merges 2 given arrays</strong> into 1 new array and outputs the result.</p>
+                </div>
+                
+                <div class="example-data">
+                    <div class="example-title">📊 Test Data:</div>
+                    <strong>Array 1:</strong> <code>[1, 8, 17, 29, 4]</code><br>
+                    <strong>Array 2:</strong> <code>[1, 4, 17, 7]</code>
+                    <div class="output-example" style="margin-top: 10px;">
+9
+The merged array is [1, 8, 17, 29, 4, 1, 4, 17, 7]</div>
+                </div>
+                
+                <div class="marks-breakdown">
+                    <div class="marks-breakdown-title">📊 Marks Allocation:</div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Creating and initializing arrays</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Creating new array with correct size</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Copying original array contents to new array</div>
+                    </div>
+                    <div class="mark-item">
+                        <div class="mark-value">1 mark</div>
+                        <div>Correct output</div>
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                    <h3 class="section-title">💡 Annotated Solution:</h3>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="editor-dot dot-red"></div>
+                            <div class="editor-dot dot-yellow"></div>
+                            <div class="editor-dot dot-green"></div>
+                            <div class="code-title">Methods.java</div>
+                        </div>
+                        <div class="code-display">
+<span class="code-line"><span class="line-number">1</span><span class="keyword">public static void</span> <span class="function">question4</span>() {</span>
+<span class="code-line"><span class="line-number">2</span>    <span class="type">int</span>[] <span class="variable">arr1</span> = {<span class="number">1</span>,<span class="number">8</span>,<span class="number">17</span>,<span class="number">29</span>,<span class="number">4</span>}; <span class="annotation"><span class="annotation-marker">D1</span><span class="annotation-popup"><strong>First Array</strong><br>Create and initialize first array (length = 5)</span></span></span>
+<span class="code-line"><span class="line-number">3</span>    <span class="type">int</span>[] <span class="variable">arr2</span> = {<span class="number">1</span>,<span class="number">4</span>,<span class="number">17</span>,<span class="number">7</span>}; <span class="annotation"><span class="annotation-marker">D2</span><span class="annotation-popup"><strong>Second Array</strong><br>Create and initialize second array (length = 4). Total: 1 mark</span></span></span>
+<span class="code-line"><span class="line-number">4</span>    </span>
+<span class="code-line"><span class="line-number">5</span>    <span class="type">int</span> <span class="variable">newArrSize</span> = (arr1.<span class="variable">length</span> + arr2.<span class="variable">length</span>); <span class="annotation"><span class="annotation-marker">D3</span><span class="annotation-popup"><strong>Calculate Size</strong><br>Total size = 5 + 4 = 9</span></span></span>
+<span class="code-line"><span class="line-number">6</span>    <span class="function">System</span>.out.<span class="function">println</span>(<span class="variable">newArrSize</span>); <span class="annotation"><span class="annotation-marker">D4</span><span class="annotation-popup"><strong>Debug Output</strong><br>Print size (optional)</span></span></span>
+<span class="code-line"><span class="line-number">7</span>    </span>
+<span class="code-line"><span class="line-number">8</span>    <span class="type">int</span>[] <span class="variable">newArr</span> = <span class="keyword">new</span> <span class="type">int</span>[<span class="variable">newArrSize</span>]; <span class="annotation"><span class="annotation-marker">D5</span><span class="annotation-popup"><strong>Create Merged Array</strong><br>Allocate space for 9 elements (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">9</span>    </span>
+<span class="code-line"><span class="line-number">10</span>    <span class="comment">// Copy first array elements</span></span>
+<span class="code-line"><span class="line-number">11</span>    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">x</span> = <span class="number">0</span>; x &lt; arr1.<span class="variable">length</span>; x++) { <span class="annotation"><span class="annotation-marker">D6</span><span class="annotation-popup"><strong>First Copy Loop</strong><br>Copy arr1 elements to positions 0-4</span></span></span>
+<span class="code-line"><span class="line-number">12</span>        <span class="variable">newArr</span>[x] = <span class="variable">arr1</span>[x]; <span class="annotation"><span class="annotation-marker">D7</span><span class="annotation-popup"><strong>Copy Element</strong><br>Direct assignment from arr1 to newArr</span></span></span>
+<span class="code-line"><span class="line-number">13</span>        <span class="variable">newArrSize</span>--; <span class="annotation"><span class="annotation-marker">D8</span><span class="annotation-popup"><strong>Decrement Counter</strong><br>Clever: reduce size for indexing arr2. After loop: newArrSize = 4</span></span></span>
+<span class="code-line"><span class="line-number">14</span>    }</span>
+<span class="code-line"><span class="line-number">15</span>    </span>
+<span class="code-line"><span class="line-number">16</span>    <span class="comment">// Copy second array elements</span></span>
+<span class="code-line"><span class="line-number">17</span>    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">x</span> = <span class="number">0</span>; x &lt; arr2.<span class="variable">length</span>; x++) { <span class="annotation"><span class="annotation-marker">D9</span><span class="annotation-popup"><strong>Second Copy Loop</strong><br>Copy arr2 elements to remaining positions (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">18</span>        <span class="variable">newArr</span>[<span class="variable">newArrSize</span>+<span class="number">1</span>] = <span class="variable">arr2</span>[x]; <span class="annotation"><span class="annotation-marker">D10</span><span class="annotation-popup"><strong>Copy with Offset</strong><br>newArrSize+1: positions 5,6,7,8. Uses modified newArrSize=4 as base</span></span></span>
+<span class="code-line"><span class="line-number">19</span>        <span class="variable">newArrSize</span>++; <span class="annotation"><span class="annotation-marker">D11</span><span class="annotation-popup"><strong>Increment Index</strong><br>Move to next position: 4→5→6→7</span></span></span>
+<span class="code-line"><span class="line-number">20</span>    }</span>
+<span class="code-line"><span class="line-number">21</span>    </span>
+<span class="code-line"><span class="line-number">22</span>    <span class="function">System</span>.out.<span class="function">println</span>(<span class="string">"The merged array is "</span> + <span class="type">Arrays</span>.<span class="function">toString</span>(<span class="variable">newArr</span>)); <span class="annotation"><span class="annotation-marker">D12</span><span class="annotation-popup"><strong>Output Result</strong><br>Arrays.toString() formats array nicely (1 mark)</span></span></span>
+<span class="code-line"><span class="line-number">23</span>}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn-primary" onclick="toggleSection('q4-explanation')">📖 Show Detailed Explanation</button>
+                    <button class="btn-success" onclick="toggleSection('q4-trace')">🔍 Show Copy Process</button>
+                    <button class="btn-info" onclick="toggleSection('q4-alternative')">💡 Alternative Approach</button>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q4-explanation">
+                    <div class="explanation-title">📚 Detailed Explanation:</div>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Algorithm Strategy:</h4>
+                    <p>The solution uses a clever indexing technique by modifying <code>newArrSize</code> during the loops.</p>
+                    
+                    <div class="step-by-step">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Calculate Total Size</strong><br>
+                                newArrSize = 5 + 4 = 9
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>Create Merged Array</strong><br>
+                                Allocate newArr with 9 positions
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Copy First Array</strong><br>
+                                Copy arr1[0-4] to newArr[0-4]<br>
+                                Decrement newArrSize each time: 9→8→7→6→5→4
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Copy Second Array</strong><br>
+                                Start at newArrSize+1 = 5<br>
+                                Copy arr2[0-3] to newArr[5-8]<br>
+                                Increment newArrSize: 4→5→6→7
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">Index Calculation Explanation:</h4>
+                    <p>After first loop, <code>newArrSize = 4</code>. In second loop:</p>
+                    <ul>
+                        <li>Iteration 0: newArr[4+1=5] = arr2[0]</li>
+                        <li>Iteration 1: newArr[5+1=6] = arr2[1]</li>
+                        <li>Iteration 2: newArr[6+1=7] = arr2[2]</li>
+                        <li>Iteration 3: newArr[7+1=8] = arr2[3]</li>
+                    </ul>
+                </div>
+                
+                <div class="explanation-box toggle-section" id="q4-trace">
+                    <div class="explanation-title">🔍 Copy Process Trace:</div>
+                    
+                    <h4>First Loop - Copy arr1:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>x</th>
+                                <th>arr1[x]</th>
+                                <th>newArr[x]</th>
+                                <th>newArrSize (after)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>1</td><td>1</td><td>8</td></tr>
+                            <tr><td>1</td><td>8</td><td>8</td><td>7</td></tr>
+                            <tr><td>2</td><td>17</td><td>17</td><td>6</td></tr>
+                            <tr><td>3</td><td>29</td><td>29</td><td>5</td></tr>
+                            <tr><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <p style="margin: 20px 0;"><strong>After first loop:</strong> newArr = [1, 8, 17, 29, 4, 0, 0, 0, 0]</p>
+                    
+                    <h4>Second Loop - Copy arr2:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>x</th>
+                                <th>arr2[x]</th>
+                                <th>newArrSize+1</th>
+                                <th>newArr[index]</th>
+                                <th>newArrSize (after)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>1</td><td>5</td><td>1</td><td>5</td></tr>
+                            <tr><td>1</td><td>4</td><td>6</td><td>4</td><td>6</td></tr>
+                            <tr><td>2</td><td>17</td><td>7</td><td>17</td><td>7</td></tr>
+                            <tr><td>3</td><td>7</td><td>8</td><td>7</td><td>8</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <p style="margin: 20px 0;"><strong>Final result:</strong> newArr = [1, 8, 17, 29, 4, 1, 4, 17, 7]</p>
+                </div>
+                
+                <div class="complexity-box toggle-section" id="q4-alternative">
+                    <div class="complexity-title">💡 Alternative (Simpler) Approach:</div>
+                    
+                    <p><strong>More straightforward method:</strong></p>
+                    <div class="code-container" style="margin: 20px 0;">
+                        <div class="code-display">
+<span class="keyword">int</span> index = <span class="number">0</span>;
+
+<span class="comment">// Copy first array</span>
+<span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; arr1.length; i++) {
+    newArr[index++] = arr1[i];
+}
+
+<span class="comment">// Copy second array</span>
+<span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; arr2.length; i++) {
+    newArr[index++] = arr2[i];
+}
+                        </div>
+                    </div>
+                    
+                    <p><strong>Or using System.arraycopy():</strong></p>
+                    <div class="code-container" style="margin: 20px 0;">
+                        <div class="code-display">
+System.<span class="function">arraycopy</span>(arr1, <span class="number">0</span>, newArr, <span class="number">0</span>, arr1.length);
+System.<span class="function">arraycopy</span>(arr2, <span class="number">0</span>, newArr, arr1.length, arr2.length);
+                        </div>
+                    </div>
+                    
+                    <p><strong>Time Complexity:</strong> O(n + m) where n and m are array lengths</p>
+                    <p><strong>Space Complexity:</strong> O(n + m) for the merged array</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showQuestion(num) {
+            // Hide all sections
+            document.querySelectorAll('.question-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById('q' + num).classList.add('active');
+            
+            // Activate selected tab
+            document.querySelectorAll('.tab')[num - 1].classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            section.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
+
